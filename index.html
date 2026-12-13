@@ -94,6 +94,10 @@
   .fact b{font-family:"Fraunces",serif; font-size:1.35rem; font-weight:600; color:var(--text-strong);}
   .fact span{font-size:.84rem; color:var(--muted);}
   @media (max-width:700px){ .fact{border-right:none; border-bottom:1px solid var(--line);} .fact:last-child{border-bottom:none;} }
+  .now-building{display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px 10px; margin-top:18px; font-family:"IBM Plex Mono",monospace; font-size:.82rem; color:var(--muted); text-decoration:none;}
+  .now-building::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 4px rgba(95,196,172,.18);}
+  .now-building b{font-weight:500; color:var(--teal);}
+  .now-building:hover b{text-decoration:underline; text-underline-offset:3px;}
 
   /* ---------- SECTIONS ---------- */
   section{padding:80px 0; border-bottom:1px solid var(--line);}
@@ -129,6 +133,40 @@
   .pillar h3{font-family:"Libre Franklin",sans-serif; font-size:1.06rem; font-weight:600; line-height:1.3;}
   .pillar p{font-size:.9rem; color:var(--muted);}
 
+  /* ---------- T-SHAPED SKILLS ---------- */
+  .tee-axis{display:flex; align-items:center; gap:14px; margin-bottom:12px;}
+  .tee-axis::after{content:""; flex:1; height:1px; background:var(--line);}
+  .tee-axis .kicker{color:var(--peri);}
+  .tee-bar{display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-top:3px solid var(--peri);}
+  .tee-cell{background:var(--bg-2); padding:22px 20px 24px; display:flex; flex-direction:column; gap:14px;}
+  .tee-cell h3{font-family:"Libre Franklin",sans-serif; font-size:1rem; font-weight:600; line-height:1.3;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:0; padding:0;}
+  .chips li{font-size:.8rem; line-height:1.3; padding:4px 10px; border:1px solid var(--line); border-radius:12px; color:var(--text); background:var(--bg-3);}
+  .tee-stem{width:60%; margin:0 auto; background:linear-gradient(180deg, var(--lab-2), var(--lab)); border:1px solid var(--teal-deep); border-top:none; border-bottom:3px solid var(--teal);}
+  .tee-stem .tee-axis{padding:18px 22px 0; margin-bottom:0;}
+  .tee-stem .tee-axis .kicker{color:#8FBFB5;}
+  .tee-stem .tee-axis::after{background:var(--teal-deep);}
+  .stem-cols{display:grid; grid-template-columns:repeat(3,1fr);}
+  .stem-col{padding:18px 22px 28px; display:flex; flex-direction:column; gap:12px;}
+  .stem-col + .stem-col{border-left:1px solid var(--teal-deep);}
+  .stem-col .tag{font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold);}
+  .stem-col h3{font-size:1.2rem; font-weight:600; line-height:1.25;}
+  .depth{list-style:none; margin:0; padding:0;}
+  .depth li{position:relative; padding:9px 0 9px 16px; border-bottom:1px solid rgba(95,196,172,.16); font-size:.92rem; color:#CBDEE1;}
+  .depth li:last-child{border-bottom:none;}
+  .depth li::before{content:""; position:absolute; left:0; top:18px; width:6px; height:6px; border-radius:50%; background:var(--teal);}
+  @media (max-width:1060px){
+    .tee-bar{grid-template-columns:repeat(3,1fr);}
+    .tee-stem{width:80%;}
+  }
+  @media (max-width:760px){
+    .tee-bar{grid-template-columns:repeat(2,1fr);}
+    .tee-stem{width:100%;}
+    .stem-cols{grid-template-columns:1fr;}
+    .stem-col + .stem-col{border-left:none; border-top:1px solid var(--teal-deep);}
+  }
+  @media (max-width:480px){ .tee-bar{grid-template-columns:1fr;} }
+
   /* ---------- KEY PROGRAMS ---------- */
   .prog{display:grid; grid-template-columns:1fr 280px; gap:40px; padding:30px 0; border-top:1px solid var(--line); align-items:start;}
   .prog:last-child{border-bottom:1px solid var(--line);}
@@ -156,6 +194,24 @@
   .tech{margin-top:4px; font-family:"IBM Plex Mono",monospace; font-size:.76rem; color:#8FBFB5;}
   .lab-link{margin-top:6px; align-self:flex-start; font-family:"IBM Plex Mono",monospace; font-size:.78rem; color:var(--teal); text-decoration:none; border-bottom:1px solid transparent;}
   .lab-link:hover{border-color:var(--teal);}
+  .lab-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .status{font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; padding:3px 9px; border-radius:2px; border:1px solid var(--teal-deep); color:#8FBFB5;}
+  .status.live{border-color:var(--teal); color:var(--teal);}
+  .status.design{border-color:rgba(216,176,104,.5); color:var(--gold);}
+  .lab-sub{margin-top:18px; font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:#8FBFB5;}
+  .docs{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:8px;}
+  @media (max-width:900px){ .docs{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:420px){ .docs{grid-template-columns:1fr;} }
+  .docs a{display:flex; flex-direction:column; gap:2px; padding:12px 14px; border:1px solid var(--teal-deep); background:rgba(6,18,31,.35); text-decoration:none; transition:border-color .15s, background .15s;}
+  .docs a:hover{border-color:var(--teal); background:rgba(95,196,172,.08);}
+  .docs b{font-weight:600; font-size:.9rem; color:var(--text-strong);}
+  .docs b::after{content:" ↗"; color:var(--teal); font-weight:400;}
+  .docs span{font-family:"IBM Plex Mono",monospace; font-size:.7rem; color:#8FBFB5;}
+  .demos{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:8px;}
+  @media (max-width:760px){ .demos{grid-template-columns:1fr;} }
+  .demos figure{margin:0; display:flex; flex-direction:column; gap:6px;}
+  .demos video{width:100%; aspect-ratio:16/9; background:#06121F; border:1px solid var(--teal-deep); display:block;}
+  .demos figcaption{font-size:.82rem; color:#B4CBD0;}
 
   /* ---------- CREDENTIALS ---------- */
   .cred-label{margin:0 0 16px;}
@@ -172,7 +228,8 @@
   .cred span{font-size:.8rem; color:var(--muted);}
 
   /* ---------- POV & INSIGHTS ---------- */
-  .posts{display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:18px;}
+  .posts{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
+  @media (max-width:700px){ .posts{grid-template-columns:1fr;} }
   .post{background:var(--bg-2); border:1px solid var(--line); padding:26px; display:flex; flex-direction:column; gap:12px;}
   .post .meta{display:flex; justify-content:space-between; gap:12px; font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
   .post .meta .tg{color:var(--gold);}
@@ -214,10 +271,11 @@
       <span class="mk">NK</span><span class="nm">Naveen Kuppili</span>
     </a>
     <nav class="menu" id="menu" aria-label="Sections">
-      <a href="#career">Career Timeline</a>
-      <a href="#expertise">Expertise</a>
       <a href="#programs">Key Programs</a>
       <a href="#ai-lab">AI Lab</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#skills">Skills</a>
+      <a href="#career">Career Timeline</a>
       <a href="#credentials">Credentials</a>
       <a href="#pov" id="povLink" hidden>POV &amp; Insights</a>
       <a href="mailto:kuppilinaveen.ba@gmail.com?subject=Enquiry%20from%20your%20portfolio">Work With Me</a>
@@ -249,75 +307,9 @@
       <div class="fact"><b>PMP® · CBAP® · CSPO®</b><span>certified</span></div>
       <div class="fact"><b>4 markets</b><span>Malaysia · India · UK · cross-border</span></div>
     </div>
+    <a class="now-building" href="#ai-lab">Now building: <b>AI Underwriting System</b> · <b>SanctionLens</b> →</a>
   </div>
 </div>
-
-<section id="career">
-  <div class="wrap">
-    <div class="sec-head"><h2>Career Timeline</h2></div>
-
-    <div class="tl-scroll">
-    <div class="tl-track">
-      <div class="tl-axis" aria-hidden="true"></div>
-      <ol class="tl-items">
-        <li class="tl-item up"><div class="c">
-          <h3>Freelancing &amp; Initial Career</h3>
-          <span class="yrs">2003 - 2006</span><span class="loc">India</span>
-        </div></li>
-        <li class="tl-item down"><div class="c">
-          <h3>Operations</h3>
-          <span class="yrs">2006 - 2015</span><span class="loc">India</span>
-        </div></li>
-        <li class="tl-item up"><div class="c">
-          <h3>Business Analysis</h3>
-          <span class="yrs">2015 - 2022</span><span class="loc">Malaysia, UK</span>
-        </div></li>
-        <li class="tl-item down"><div class="c">
-          <h3>Business Analysis &amp; Project Management</h3>
-          <span class="yrs">2022 - 2023</span><span class="loc">Malaysia</span>
-        </div></li>
-        <li class="tl-item up"><div class="c">
-          <h3>Leading Projects &amp; AI</h3>
-          <span class="yrs">2023 - 2026</span><span class="loc">Malaysia</span>
-        </div></li>
-      </ol>
-    </div>
-    </div>
-  </div>
-</section>
-
-<section id="expertise">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <h2>Expertise</h2>
-        <p class="lede">Four areas where I take a problem from first question to something running in production.</p>
-      </div>
-    </div>
-    <div class="pillars">
-      <div class="pillar">
-        <span class="tag">AI</span>
-        <h3>AI &amp; Intelligent Automation</h3>
-        <p>Agentic AI, RAG, LLM-based tooling, RPA (UiPath) and ICR/OCR — scoped, delivered and measured against real operational KPIs.</p>
-      </div>
-      <div class="pillar">
-        <span class="tag">Compliance</span>
-        <h3>AML-CFT &amp; Compliance Technology</h3>
-        <p>Name screening, risk profiling and transaction-monitoring programmes — from RFP and vendor selection through to BAU operation.</p>
-      </div>
-      <div class="pillar">
-        <span class="tag">Transformation</span>
-        <h3>Digital &amp; Product Transformation</h3>
-        <p>Roadmaps, backlog ownership, stakeholder governance and steering-committee reporting for multi-year change portfolios.</p>
-      </div>
-      <div class="pillar">
-        <span class="tag">Core systems</span>
-        <h3>Insurance Core Systems &amp; Data</h3>
-        <p>AS400 Life Asia, ISF, IONEG, API integrations, the Tableau and Power BI reporting layer that shows leadership what’s actually happening.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="programs">
   <div class="wrap">
@@ -371,18 +363,39 @@
     <p class="lab-intro">Outside the day job, I build working prototypes that connect insurance domain depth to agentic AI — mostly with Claude, mostly evenings. This is where the BA instincts meet the builder instincts.</p>
 
     <div class="lab-stack">
+      <article class="lab-card flagship">
+        <div class="lab-top"><span class="type">Flagship</span><span class="status">Built · hosting soon</span></div>
+        <h3>SanctionLens — Sanctions &amp; PEP Screening</h3>
+        <p>Sanctions and PEP name screening for compliance teams, built on OpenSanctions data. Every potential match gets a 0–100 score with its list and reference number, raises an alert for an analyst to close as a true match or false positive, and lands in an audit log the database refuses to change. Six country profiles, about 2 million PEP records, role-based access and an activity dashboard.</p>
+        <div class="tech">React · FastAPI · PostgreSQL · OpenSanctions yente · Elasticsearch</div>
+
+        <div class="lab-sub">Product documents</div>
+        <div class="docs">
+          <a href="docs/SanctionLens-Product-Proposal-v1.0.pdf" target="_blank" rel="noopener"><b>Product Proposal</b><span>PDF · v1.0</span></a>
+          <a href="docs/SanctionLens-Product-Vision-and-Charter-v1.0.pdf" target="_blank" rel="noopener"><b>Product Vision &amp; Charter</b><span>PDF · v1.0</span></a>
+          <a href="docs/SanctionLens-Product-Brief-v2.1.pdf" target="_blank" rel="noopener"><b>Product Brief</b><span>PDF · v2.1</span></a>
+          <a href="docs/SanctionLens-Feature-Roadmap-v2.png" target="_blank" rel="noopener"><b>Feature Roadmap</b><span>Slide · v2</span></a>
+        </div>
+
+        <div class="lab-sub">See it working</div>
+        <div class="demos">
+          <figure><video src="media/SanctionLens-Screen-Intro.mp4#t=2" controls preload="metadata" playsinline></video><figcaption>Intro — screening fields and options · 1:08</figcaption></figure>
+          <figure><video src="media/SanctionLens-Screening-Demo.mp4#t=2" controls preload="metadata" playsinline></video><figcaption>Sanctions screening demo · 3:18 · no sound</figcaption></figure>
+        </div>
+      </article>
       <article class="lab-card">
-        <span class="type">Platform build</span>
-        <h3>RAG Chatbot Builder</h3> <h4>[MVP Live]</h4>
+        <div class="lab-top"><span class="type">Multi-agent system</span><span class="status design">In design</span></div>
+        <h3>AI Underwriting System</h3>
+        <p>A working prototype that takes a life insurance proposal from submission to policy issue using multi-agent AI, RAG and LLM evaluations, designed by a former underwriter. Straight-through cases, premiums and customer letters stay rule-based so they are fast, exact and auditable. AI recommends, the underwriter decides. Every agent carries an identity card (“Know Your Agent”) and every handoff is signed, verified and audit-logged.</p>
+        <div class="tech">Multi-agent AI · RAG · LLM evals · PRD · AI governance pack · solution architecture</div>
+        <a class="lab-link" href="https://lnkd.in/p/gFqc5sx7" target="_blank" rel="noopener">Read the design post ↗</a>
+      </article>
+      <article class="lab-card">
+        <div class="lab-top"><span class="type">Platform build</span><span class="status live">MVP live</span></div>
+        <h3>RAG Chatbot Builder</h3>
         <p>A multi-agent, NotebookLM-style chatbot builder and admin platform: knowledge base ingestion across documents, sheets and images, moderation, and admin-configurable AI behaviour.</p>
         <div class="tech">Python · Gradio · Render</div>
         <a class="lab-link" href="https://knowledge-agent-platform-gbn6.onrender.com" target="_blank" rel="noopener">Try it live ↗</a>
-      </article>
-      <article class="lab-card">
-        <span class="type">Flagship</span>
-        <h3>SanctionLens — Sanctions &amp; PEP Screening Agent</h3> <h4>[To Be Hosted]</h4>
-        <p>An AI agent for automated sanctions and PEP screening. Built as a commercial-track portfolio project, from strategy document through build roadmap.</p>
-        <div class="tech">Python · OpenSanctions · Groq · Oracle/Supabase · Streamlit · FastAPI</div>
       </article>
       <!-- 
       <article class="lab-card">
@@ -404,6 +417,132 @@
         <p>An AI-powered policy sales assistant guiding customers through discovery and recommendations using agentic workflows and prompt engineering.</p>
         <div class="tech">Worware.ai</div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section id="expertise">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Expertise</h2>
+        <p class="lede">Four areas where I take a problem from first question to something running in production.</p>
+      </div>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="tag">AI</span>
+        <h3>AI &amp; Intelligent Automation</h3>
+        <p>Agentic AI, RAG, LLM-based tooling, RPA (UiPath) and ICR/OCR — scoped, delivered and measured against real operational KPIs.</p>
+      </div>
+      <div class="pillar">
+        <span class="tag">Compliance</span>
+        <h3>AML-CFT &amp; Compliance Technology</h3>
+        <p>Name screening, risk profiling and transaction-monitoring programmes — from RFP and vendor selection through to BAU operation.</p>
+      </div>
+      <div class="pillar">
+        <span class="tag">Transformation</span>
+        <h3>Digital &amp; Product Transformation</h3>
+        <p>Roadmaps, backlog ownership, stakeholder governance and steering-committee reporting for multi-year change portfolios.</p>
+      </div>
+      <div class="pillar">
+        <span class="tag">Core systems</span>
+        <h3>Insurance Core Systems &amp; Data</h3>
+        <p>AS400 Life Asia, ISF, IONEG, API integrations, the Tableau and Power BI reporting layer that shows leadership what’s actually happening.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>T-Shaped Skillset</h2>
+        <p class="lede">Broad enough to work across the whole programme, deep enough to own the parts that carry the most risk.</p>
+      </div>
+      <span class="kicker">Breadth × depth</span>
+    </div>
+
+    <div class="tee">
+      <div class="tee-axis"><span class="kicker">Broad capabilities →</span></div>
+      <div class="tee-bar">
+        <div class="tee-cell">
+          <h3>Transformation &amp; Delivery</h3>
+          <ul class="chips"><li>Digital Transformation</li><li>Project Delivery</li><li>PMO</li><li>Governance</li><li>Change Management</li></ul>
+        </div>
+        <div class="tee-cell">
+          <h3>Technology</h3>
+          <ul class="chips"><li>Solution Design</li><li>System Integration</li><li>API Requirements</li><li>Data Analysis</li><li>Automation</li></ul>
+        </div>
+        <div class="tee-cell">
+          <h3>AI &amp; Innovation</h3>
+          <ul class="chips"><li>AI Adoption</li><li>RAG Solutions</li><li>Prompt Engineering</li><li>Process Automation</li><li>Copilot</li><li>Claude</li><li>Vibe Coding</li></ul>
+        </div>
+        <div class="tee-cell">
+          <h3>Leadership</h3>
+          <ul class="chips"><li>Stakeholder Management</li><li>Vendor Management</li><li>Negotiation</li><li>Risk Management</li><li>Executive Communication</li></ul>
+        </div>
+        <div class="tee-cell">
+          <h3>Business</h3>
+          <ul class="chips"><li>Strategic Thinking</li><li>Product Mindset</li><li>Customer Experience</li><li>Process Optimisation</li></ul>
+        </div>
+      </div>
+
+      <div class="tee-stem">
+        <div class="tee-axis"><span class="kicker">Deep expertise ↓</span></div>
+        <div class="stem-cols">
+          <div class="stem-col">
+            <span class="tag">Domain</span>
+            <h3>Insurance &amp; Financial Services</h3>
+            <ul class="depth"><li>Life Insurance</li><li>Claims</li><li>Policy Administration</li><li>Group Insurance</li><li>Customer Service Operations</li><li>Insurance Core Systems</li></ul>
+          </div>
+          <div class="stem-col">
+            <span class="tag">Compliance</span>
+            <h3>AML/CFT</h3>
+            <ul class="depth"><li>Regulatory Compliance</li><li>Transaction Monitoring</li><li>Sanctions Screening</li><li>Risk Assessment</li><li>Audit &amp; Governance</li></ul>
+          </div>
+          <div class="stem-col">
+            <span class="tag">Craft</span>
+            <h3>Business Analysis</h3>
+            <ul class="depth"><li>Requirements Engineering</li><li>Process Analysis</li><li>Business Rules</li><li>Workshop Facilitation</li><li>Solution Assessment</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="career">
+  <div class="wrap">
+    <div class="sec-head"><h2>Career Timeline</h2></div>
+
+    <div class="tl-scroll">
+    <div class="tl-track">
+      <div class="tl-axis" aria-hidden="true"></div>
+      <ol class="tl-items">
+        <li class="tl-item up"><div class="c">
+          <h3>Freelancing &amp; Initial Career</h3>
+          <span class="yrs">2003 - 2006</span><span class="loc">India</span>
+        </div></li>
+        <li class="tl-item down"><div class="c">
+          <h3>Operations</h3>
+          <span class="yrs">2006 - 2015</span><span class="loc">India</span>
+        </div></li>
+        <li class="tl-item up"><div class="c">
+          <h3>Business Analysis</h3>
+          <span class="yrs">2015 - 2022</span><span class="loc">Malaysia, UK</span>
+        </div></li>
+        <li class="tl-item down"><div class="c">
+          <h3>Business Analysis &amp; Project Management</h3>
+          <span class="yrs">2022 - 2023</span><span class="loc">Malaysia</span>
+        </div></li>
+        <li class="tl-item up"><div class="c">
+          <h3>Leading Projects &amp; AI</h3>
+          <span class="yrs">2023 - 2026</span><span class="loc">Malaysia</span>
+        </div></li>
+      </ol>
+    </div>
     </div>
   </div>
 </section>
@@ -489,14 +628,36 @@
 </footer>
 
 <script>
-  // LinkedIn posts, most recent first
+  // Featured LinkedIn posts, shown in this order
   var POSTS = [
+    {
+      tag: 'AI Build & Underwriting',
+      title: 'From Underwriter to Designing an AI Underwriting System',
+      excerpt: 'A weekend idea, 20 years after starting out as an underwriter: a multi-agent prototype that takes a life proposal from submission to policy issue. Rules stay where money and compliance demand them, AI only recommends, and every agent handoff is signed and audit-logged.',
+      url: 'https://lnkd.in/p/gFqc5sx7'
+    },
+    {
+      tag: 'Agentic AI & Risk',
+      title: 'Three Levels of Agentic AI Risk in BFSI',
+      excerpt: 'A co-pilot finding a policy clause is not an agent updating KYC records or initiating a payment. A practical framework for the three levels of agentic AI, their safeguards, and four questions leadership should ask before approving one.',
+      url: 'https://lnkd.in/p/gWVUmPHU'
+    },
     {
       tag: 'AI & Business Analysis',
       title: 'Producing BRDs in the AI Era',
       excerpt: 'AI can write a fast, polished BRD — but that’s the visible outcome, not the analysis. The value of a BA sits in the conversations, negotiation and judgement that happen before the document exists.',
-      url: 'https://www.linkedin.com/feed/update/urn:li:activity:7503203041035169792/'
+      url: 'https://lnkd.in/p/gcUgXF-7'
     },
+    {
+      tag: 'InsurTech & Product Strategy',
+      title: 'Is Life Insurance Built for a World That No Longer Works 9-to-5?',
+      excerpt: 'APAC’s gig economy has outgrown legacy underwriting. A case for Adaptive Protection Architecture — premium pause/resume, predictive lapse-risk AI, and living benefits built for income-volatile workers.',
+      url: 'https://lnkd.in/p/gCbwpvvC'
+    }
+  ];
+
+  // Bench: not shown. Move an entry into POSTS to feature it.
+  var BENCH = [
     {
       tag: 'Business Strategy',
       title: 'What Buyers Actually Value in a Business',
@@ -508,12 +669,6 @@
       title: 'Navigating AI Governance in Malaysia: Three Pillars Every Organisation Must Understand',
       excerpt: 'Mapping how RMiT, PDPA and AIGE work together as one system for responsible AI deployment in Malaysia — infrastructure, data and decision-making governed as an integrated whole, not separate workstreams.',
       url: 'https://www.linkedin.com/feed/update/urn:li:activity:7459833066199592961/'
-    },
-    {
-      tag: 'InsurTech & Product Strategy',
-      title: 'Is Life Insurance Built for a World That No Longer Works 9-to-5?',
-      excerpt: 'APAC’s gig economy has outgrown legacy underwriting. A case for Adaptive Protection Architecture — premium pause/resume, predictive lapse-risk AI, and living benefits built for income-volatile workers.',
-      url: 'https://www.linkedin.com/feed/update/urn:li:activity:7454650595858108417/'
     },
     {
       tag: 'Leadership & Alignment',
