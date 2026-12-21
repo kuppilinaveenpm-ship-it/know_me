@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kuppilinaveenpm-ship-it.github.io/know_me/sitemap.xml
